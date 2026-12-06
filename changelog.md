@@ -1,3 +1,1 @@
-- Added support for Sodium on Minecraft 26.3.
-- Guarded Sodium tint source lookups against invalid indices. Thanks to [@iconFehu](https://github.com/iconFehu).
-- `SolarTermChangeEvent` now fires on every solar term change and reports the actual previous term. Thanks to [@RoseHobgoblin](https://github.com/RoseHobgoblin).
+- Config option to stop seasonal leaf litter tinting (#204) Thanks to [@RoseHobgoblin](https://github.com/RoseHobgoblin).
