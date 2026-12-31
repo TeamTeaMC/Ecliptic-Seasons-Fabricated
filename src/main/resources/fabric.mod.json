@@ -42,10 +42,10 @@
   ],
   "depends": {
     "fabricloader": "*",
-    "minecraft": ">26.2",
+    "minecraft": ">26.3",
     "java": ">=25",
     "fabric-api": "*",
-    "forgeconfigapiport": ">=26.3.0"
+    "forgeconfigapiport": ">=26.4.0"
   },
   "accessWidener": "eclipticseasons-fabric.accesswidener"
 }

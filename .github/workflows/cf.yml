@@ -67,7 +67,7 @@ jobs:
           changelog-file: changelog.md
           loaders: fabric
           game-versions: |
-            [26.3,26.4)
+            [26.4,26.5)
           dependencies: ""
           name: "${{env.RELEASE_NAME}}"
           files: |
