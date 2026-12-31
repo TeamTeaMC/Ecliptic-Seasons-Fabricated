@@ -7,6 +7,7 @@ import com.teamtea.eclipticseasons.common.registry.ResourceConditionRegistry;
 import lombok.Builder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -28,7 +29,7 @@ public record SeasonalSimulationLevelCondition(
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+    public boolean test(HolderGetter.@Nullable Provider registryInfo){
         return EclipticSeasonsApi.getInstance().getSeasonalSimulationLevel().enable(level);
     }
 

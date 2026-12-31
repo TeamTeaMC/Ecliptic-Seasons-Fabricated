@@ -13,8 +13,8 @@ import com.teamtea.eclipticseasons.client.gui.screen.config.source.ModConfigEntr
 import com.teamtea.eclipticseasons.config.sync.SyncType;
 import com.teamtea.eclipticseasons.mixin.EclipticSeasonsMixinPlugin;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
 
 import java.util.List;
 

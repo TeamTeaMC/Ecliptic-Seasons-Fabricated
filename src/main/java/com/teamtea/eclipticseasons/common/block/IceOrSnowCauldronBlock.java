@@ -79,8 +79,8 @@ public class IceOrSnowCauldronBlock extends AbstractCauldronBlock {
             player.awardStat(Stats.USE_CAULDRON);
             player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             level.setBlockAndUpdate(pos, Blocks.CAULDRON.defaultBlockState());
-            level.playSound(null, pos, state.getSoundType()
-                    .getHitSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, state.getSounds(level).hitSound().get(),
+                    SoundSource.BLOCKS, 1.0F, 1.0F);
             level.gameEvent(null, GameEvent.FLUID_PICKUP, pos);
         }
         return InteractionResult.SUCCESS_SERVER;
@@ -106,12 +106,12 @@ public class IceOrSnowCauldronBlock extends AbstractCauldronBlock {
 
         CauldronInteractions.EMPTY
                 .put(Items.SNOW_BLOCK, (state, level, pos, player, hand, stack) -> {
-                    fillEmptyCauldron(level, pos, player, hand, stack, BlockRegistry.snow_cauldron.defaultBlockState(), SoundEvents.SNOW_PLACE);
+                    fillEmptyCauldron(level, pos, player, hand, stack, BlockRegistry.snow_cauldron.defaultBlockState(), SoundEvents.SNOW.placeSound().orElseThrow().value());
                     return InteractionResult.SUCCESS_SERVER;
                 });
         CauldronInteractions.EMPTY
                 .put(Items.ICE, (state, level, pos, player, hand, stack) -> {
-                    fillEmptyCauldron(level, pos, player, hand, stack, BlockRegistry.ice_cauldron.defaultBlockState(), SoundEvents.GLASS_PLACE);
+                    fillEmptyCauldron(level, pos, player, hand, stack, BlockRegistry.ice_cauldron.defaultBlockState(), SoundEvents.ICE.placeSound().get().value());
                     return InteractionResult.SUCCESS_SERVER;
                 });
     }

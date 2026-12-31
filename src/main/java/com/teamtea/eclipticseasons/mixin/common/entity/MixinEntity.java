@@ -10,8 +10,9 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -27,12 +28,12 @@ public abstract class MixinEntity {
     public abstract Level level();
 
     @WrapOperation(at = {@At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;")},
+            target = "Lnet/minecraft/world/level/block/state/BlockState;getSounds(Lnet/minecraft/world/level/LevelReader;)Lnet/minecraft/world/level/block/sounds/BlockSoundSet;")},
             method = {"playStepSound"})
-    public SoundType eclipticseasons$playStepSound(BlockState instance, Operation<SoundType> original, @Local BlockPos pos) {
+    public BlockSoundSet eclipticseasons$playStepSound(BlockState instance, LevelReader levelReader, Operation<BlockSoundSet> original, @Local(argsOnly = true) BlockPos pos) {
         if (EclipticSeasonsApi.getInstance().isSnowyBlock(this.level(), instance, pos))
             instance = Blocks.SNOW.defaultBlockState();
-        return original.call(instance);
+        return original.call(instance, levelReader);
     }
 
     @WrapOperation(at = {@At(value = "NEW",

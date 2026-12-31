@@ -103,7 +103,7 @@ public class HygrometerBlock extends WallPlacedBlock {
         state = getNewState(level, state, pos);
         if (state != oldState) {
             level.setBlock(pos, state, Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS);
+            level.playSound(null, pos, SoundEvents.SMALL_AMETHYST_BUD.placeSound().orElseThrow(), SoundSource.BLOCKS);
         }
     }
 
@@ -135,7 +135,7 @@ public class HygrometerBlock extends WallPlacedBlock {
 
 
     public static int getHumidityLevelFromPower(int power) {
-        return Mth.clamp(Math.round(power * 4f / 15f), 0, 4);
+        return (int) Mth.clampedLerp(Math.round(power * 4f / 15f), 0, 4);
     }
 
     public static int getPowerFromHumidityLevel(int humidityLevel) {

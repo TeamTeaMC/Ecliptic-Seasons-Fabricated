@@ -36,7 +36,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 
@@ -89,7 +89,7 @@ public class ModContents {
         ModContainer modFile = FabricLoader.getInstance()
                 .getModContainer(EclipticSeasonsApi.MODID)
                 .orElseThrow();
-        CommentedFileConfig oldConfig = CommentedFileConfig.builder(FabricLoader.getInstance().getConfigDir().resolve(EclipticSeasons.defaultConfigName(ModConfig.Type.COMMON, EclipticSeasons.MODID)))
+        CommentedFileConfig oldConfig = CommentedFileConfig.builder(FabricLoader.getInstance().getConfigDir().resolve(EclipticSeasons.defaultConfigName(ModConfig.Type.LOCAL, EclipticSeasons.MODID)))
                 .preserveInsertionOrder().build();
         oldConfig.load();
 

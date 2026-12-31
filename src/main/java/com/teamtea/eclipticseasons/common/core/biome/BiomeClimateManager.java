@@ -344,7 +344,7 @@ public class BiomeClimateManager {
                 ClimateTypeFilters.BIOME_PRESENT,
                 (holder) -> {
                     int size = ClimateTypeBiomeTags.COMMON_BIOME_TYPES.size();
-                    int index = Mth.clamp(Mth.floor(holder.value().climateSettings.downfall() * size), 0, size - 1);
+                    int index = (int) Mth.clampedLerp(Mth.floor(holder.value().climateSettings.downfall() * size), 0, size - 1);
                     if (!holder.value().climateSettings.hasPrecipitation()) index = 0;
                     return ClimateTypeBiomeTags.COMMON_BIOME_TYPES.get(index);
                 },

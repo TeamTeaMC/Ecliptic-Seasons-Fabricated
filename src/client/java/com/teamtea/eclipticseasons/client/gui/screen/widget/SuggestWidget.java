@@ -74,7 +74,7 @@ public class SuggestWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         if (suggestions.isEmpty()) return;
         if (editBox == null) return;
 
@@ -86,18 +86,18 @@ public class SuggestWidget extends AbstractWidget {
 
         for (int i = 0; i < suggestions.size(); i++) {
             int itemY = startY + (i * 14);
-            boolean isHovered = mouseX >= startX && mouseX <= startX + width
-                    && mouseY >= itemY && mouseY < itemY + 14;
+            boolean isHovered = graphics.mouseX >= startX && graphics.mouseX <= startX + width
+                    && graphics.mouseY >= itemY && graphics.mouseY < itemY + 14;
             String rawText = suggestions.get(i);
 
             if (isHovered) {
                 hoveredIndex = i;
                 graphics.fill(startX + 1, itemY + 1, startX + width - 1, itemY + 13, 0x44FFFFFF);
                 graphics.setTooltipForNextFrame(Component.translatable(BuiltInRegistries.BLOCK
-                        .get(Identifier.parse(rawText)).get().value().getDescriptionId()), mouseX, mouseY);
+                        .get(Identifier.parse(rawText)).get().value().getDescriptionId()), graphics.mouseX, graphics.mouseY);
             }
             int maxWidth = width - 8;
-            String displayedText = ellipsize(font, FormattedText.of(rawText), maxWidth).getString();
+            String displayedText = ellipsize(font, FormattedText.of(rawText), maxWidth).getString(Integer.MAX_VALUE);
             graphics.text(font, displayedText, startX + 4, itemY + 3, 0xFFFFFFFF, false);
         }
     }

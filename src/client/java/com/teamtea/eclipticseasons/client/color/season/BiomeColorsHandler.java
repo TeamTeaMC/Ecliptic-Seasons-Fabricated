@@ -91,10 +91,10 @@ public class BiomeColorsHandler {
             //     reloadColors();
             // }
             // 由于基本温度被更改
-            // double temperature = Mth.clamp(biome.climateSettings.temperature() + EclipticUtil.getNowSolarTerm(clientLevel).getTemperatureChange(), 0.0F, 1.0F);
+            // double temperature = Mth.clampedLerp(biome.climateSettings.temperature() + EclipticUtil.getNowSolarTerm(clientLevel).getTemperatureChange(), 0.0F, 1.0F);
 
-            double temperature = Mth.clamp(biome.climateSettings.temperature(), 0.0F, 1.0F);
-            double humidity = Mth.clamp(biome.climateSettings.downfall(), 0.0F, 1.0F);
+            double temperature = Mth.clampedLerp(biome.climateSettings.temperature(), 0.0F, 1.0F);
+            double humidity = Mth.clampedLerp(biome.climateSettings.downfall(), 0.0F, 1.0F);
             humidity = humidity * temperature;
             int i = (int) ((1.0D - temperature) * 255.0D);
             int j = (int) ((1.0D - humidity) * 255.0D);
@@ -151,8 +151,8 @@ public class BiomeColorsHandler {
             // if (needRefresh) {
             //     reloadColors();
             // }
-            double temperature = Mth.clamp(biome.climateSettings.temperature(), 0.0F, 1.0F);
-            double humidity = Mth.clamp(biome.climateSettings.downfall(), 0.0F, 1.0F);
+            double temperature = Mth.clampedLerp(biome.climateSettings.temperature(), 0.0F, 1.0F);
+            double humidity = Mth.clampedLerp(biome.climateSettings.downfall(), 0.0F, 1.0F);
             humidity = humidity * temperature;
             int i = (int) ((1.0D - temperature) * 255.0D);
             int j = (int) ((1.0D - humidity) * 255.0D);
@@ -202,8 +202,8 @@ public class BiomeColorsHandler {
             // if (needRefresh) {
             //     reloadColors();
             // }
-            double temperature = Mth.clamp(biome.climateSettings.temperature(), 0.0F, 1.0F);
-            double humidity = Mth.clamp(biome.climateSettings.downfall(), 0.0F, 1.0F);
+            double temperature = Mth.clampedLerp(biome.climateSettings.temperature(), 0.0F, 1.0F);
+            double humidity = Mth.clampedLerp(biome.climateSettings.downfall(), 0.0F, 1.0F);
             humidity = humidity * temperature;
             int i = (int) ((1.0D - temperature) * 255.0D);
             int j = (int) ((1.0D - humidity) * 255.0D);

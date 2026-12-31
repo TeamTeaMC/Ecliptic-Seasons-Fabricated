@@ -20,11 +20,15 @@ import net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -40,7 +44,11 @@ public class ClientSetup {
 
 
     public static void addRegisterRangeSelectItemModelPropertyEvent() {
-        RangeSelectItemModelProperties.ID_MAPPER.put(EclipticSeasons.rl("meter"), CounterModelProperty.MAP_CODEC);
+        Registry.register(
+                BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                EclipticSeasons.rl("meter"),
+                CounterModelProperty.MAP_CODEC
+        );
     }
 
     // public static void addRegisterPictureInPictureRenderersEvent(RegisterPictureInPictureRenderersEvent event) {
@@ -84,6 +92,8 @@ public class ClientSetup {
 
     public static void onRegisterRenderers() {
         BlockEntityRenderers.register(
+                (WritableRegistry<BlockEntityRendererProvider<?, ?>>)
+                        BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
                 BlockEntityRegistry.calendar_entity_type,
                 CalendarBlockEntityRenderer::new
         );

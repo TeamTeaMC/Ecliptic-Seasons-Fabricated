@@ -17,13 +17,14 @@ import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -195,9 +196,13 @@ public class NaturalPlantHandler {
         if (old != chosen) {
             boolean set = level.setBlock(pos, chosen, Block.UPDATE_CLIENTS);
             if (set) {
-                SoundType soundType = (chosen.is(Blocks.AIR) ? old : chosen).getSoundType();
-                if (soundType != null)
-                    level.playSound(null, pos, chosen.is(Blocks.AIR) ? soundType.getBreakSound() : soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+                var soundType = (chosen.is(Blocks.AIR) ? old : chosen).getSoundsAsHolder(level);
+                if (soundType.isPresent()) {
+                    BlockSoundSet soundSet = soundType.get().value();
+                    var sound = chosen.is(Blocks.AIR) ? soundSet.breakSound() : soundSet.placeSound();
+                    if(sound.isPresent())
+                        level.playSound(null, pos, sound.get(), SoundSource.BLOCKS, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F);
+                }
                 return true;
             }
         }

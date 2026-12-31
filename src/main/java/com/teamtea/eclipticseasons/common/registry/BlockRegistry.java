@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -16,10 +17,10 @@ public class BlockRegistry {
 
     // 1. 定义日历和湿度计
     public static final Block calendar = register("calendar",
-            p -> new CalendarBlock(p.strength(0.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
+            p -> new CalendarBlock(p.strength(0.5f).sound(BlockSoundSets.WOOD).noOcclusion().pushReaction(PushReaction.POPPED)));
 
     public static final Block hygrometer = register("hygrometer",
-            p -> new HygrometerBlock(p.strength(0.5f).sound(SoundType.AMETHYST).noOcclusion().pushReaction(PushReaction.POPPED).randomTicks()));
+            p -> new HygrometerBlock(p.strength(0.5f).sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED).randomTicks()));
 
     // 2. 锅釜系列 (使用 ofLegacyCopy 对应原本逻辑)
     public static final Block snow_cauldron = register("snow_cauldron",
@@ -51,7 +52,7 @@ public class BlockRegistry {
     public static final Block season_sensor = register("season_sensor",
             p -> new SeasonSensorBlock(BlockBehaviour.Properties.of()
                     .strength(0.5F)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .noOcclusion()
                     .randomTicks().setId(key("season_sensor"))));
 

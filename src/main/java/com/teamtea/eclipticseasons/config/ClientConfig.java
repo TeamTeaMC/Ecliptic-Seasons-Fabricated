@@ -4,7 +4,6 @@ package com.teamtea.eclipticseasons.config;
 import com.teamtea.eclipticseasons.client.color.season.FoliageColorSourceDefault;
 import com.teamtea.eclipticseasons.compat.CompatModule;
 import lombok.Getter;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;

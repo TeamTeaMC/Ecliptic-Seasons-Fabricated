@@ -53,7 +53,7 @@ public class ClientCon {
             ClientCon.isNoon = EclipticUtil.isNoon(clientLevel);
             SolarDataManager saveData = SolarHolders.getSaveData(clientLevel);
             if (saveData != null) {
-                ClientCon.progress = Mth.clamp(Mth.floor(((saveData.getSolarTermDaysInPeriod() + (Mth.floor((clientLevel.getDefaultClockTime() + EclipticUtil.getDayLengthInMinecraft(clientLevel)) % ((long) EclipticUtil.getDayLengthInMinecraft(clientLevel)) / ((float) EclipticUtil.getDayLengthInMinecraft(clientLevel)) * 10)) / 10f) * 100 / saveData.getSolarTermLastingDays())), 0, 100);
+                ClientCon.progress = (int) Mth.clampedLerp(Mth.floor(((saveData.getSolarTermDaysInPeriod() + (Mth.floor((clientLevel.getDefaultClockTime() + EclipticUtil.getDayLengthInMinecraft(clientLevel)) % ((long) EclipticUtil.getDayLengthInMinecraft(clientLevel)) / ((float) EclipticUtil.getDayLengthInMinecraft(clientLevel)) * 10)) / 10f) * 100 / saveData.getSolarTermLastingDays())), 0, 100);
             }
             ClientCon.nowGregorianYear = EclipticSeasonsApi.getInstance().getGregorianYear(clientLevel);
         } else {

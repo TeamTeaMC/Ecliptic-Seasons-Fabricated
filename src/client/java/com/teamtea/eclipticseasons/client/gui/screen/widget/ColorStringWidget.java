@@ -17,7 +17,7 @@ public class ColorStringWidget extends StringWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         final int MARKER_HEIGHT = 12;
         int markerX = getX();
         int markerY = getY() + (getHeight() - MARKER_HEIGHT) / 2;
@@ -36,7 +36,7 @@ public class ColorStringWidget extends StringWidget {
                 getX() + width - 8, getY() + height - 1,
                 0x28000000 | color, color
         );
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+        super.extractWidgetRenderState(graphics);
         pose.popMatrix();
     }
 

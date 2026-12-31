@@ -488,10 +488,10 @@ public final class CropGrowthHandler {
 
     public static Holder<Biome> getCropBiome(LevelAccessor level, BlockPos pos) {
         try {
-            int i = QuartPos.fromBlock(pos.getX());
-            int j = QuartPos.fromBlock(pos.getY());
-            int k = QuartPos.fromBlock(pos.getZ());
-            return level.getNoiseBiome(i, j, k);
+            int i = (pos.getX());
+            int j = (pos.getY());
+            int k = (pos.getZ());
+            return level.getBiome(i, j, k);
         } catch (NullPointerException | IllegalStateException e) {
             EclipticSeasons.LOGGER.warn(
                     "Failed to get biome at {} in level {}, fallback to plains biome.",
@@ -596,7 +596,7 @@ public final class CropGrowthHandler {
 
     public static void checkHumidity(Event event, Level level, CropGrowControl growControl, float env, RoomStatus roomStatus, BlockPos pos, BlockState blockState, Season season, boolean hasUpdate, int randomKey, float baseGrowthChance) {
         if (blockState.getFluidState().isSource()) return;
-        env = Mth.clamp(env, 0, Humidity.collectValues().length - 1);
+        env = Mth.clampedLerp(env, 0, Humidity.collectValues().length - 1);
         if (growControl != null) {
             if (!hasUpdate) {
                 if (CommonConfig.Crop.simpleGreenHouse.get()) {

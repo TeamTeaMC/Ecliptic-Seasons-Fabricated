@@ -540,7 +540,7 @@ public class ExtraRenderDispatcher {
         var biome = MapChecker.idToBiome(useLevel, mapSlice.getSurfaceFaceBiomeId(pos));
         if (biome == null) return 0;
 
-        int snowDepth = Mth.clamp(WeatherManager.getSnowDepthAtBiome(useLevel, biome.value()), 0, 100);
+        int snowDepth = (int) Mth.clampedLerp(WeatherManager.getSnowDepthAtBiome(useLevel, biome.value()), 0, 100);
         if (snowDepth <= 0) return 0;
 
         final long posLong = pos.asLong();
@@ -567,7 +567,7 @@ public class ExtraRenderDispatcher {
 
         if (noiseInt < chance) base++;
 
-        int minLayers = Mth.clamp(base, 0, maxLayers);
+        int minLayers = (int) Mth.clampedLerp(base, 0, maxLayers);
         mapSlice.setLevelForFakeSnow(pos.getX(), realY, pos.getZ(), minLayers);
         return minLayers;
     }

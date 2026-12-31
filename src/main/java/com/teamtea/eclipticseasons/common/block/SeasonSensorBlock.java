@@ -280,7 +280,7 @@ public class SeasonSensorBlock extends SimpleHorizontalEntityBlock {
                     power = Math.min((accumulatedLength + seasonLength) - index, index - accumulatedLength) * 30 / (seasonLength);
                 }
 
-                return Pair.of(season, Mth.clamp(power, 1, 15));
+                return Pair.of(season,(int)Mth.clampedLerp(power, 1, 15));
             }
 
             accumulatedLength += seasonLength;

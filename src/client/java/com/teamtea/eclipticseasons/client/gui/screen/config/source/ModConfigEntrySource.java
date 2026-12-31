@@ -6,7 +6,7 @@ import com.teamtea.eclipticseasons.client.gui.screen.config.ConfigCategory;
 import com.teamtea.eclipticseasons.client.gui.screen.entry.base.SpecEntry;
 import com.teamtea.eclipticseasons.config.sync.SyncType;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.ArrayList;

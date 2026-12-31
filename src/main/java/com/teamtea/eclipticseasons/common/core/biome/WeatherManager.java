@@ -80,7 +80,7 @@ public class WeatherManager {
             return ip.es$getWeatherTickFactor();
         ArrayList<BiomeWeather> biomeList = getBiomeList(level);
         int size = biomeList == null ? 64 : biomeList.size();
-        size = (int) (size * (Mth.clamp(7f / EclipticSeasonsApi.getInstance().getLastingDaysOfEachTerm(level), 0.8f, 3f)));
+        size = (int) (size * (Mth.clampedLerp(7f / EclipticSeasonsApi.getInstance().getLastingDaysOfEachTerm(level), 0.8f, 3f)));
         size = Math.max(1, size);
         return size;
     }
@@ -419,13 +419,13 @@ public class WeatherManager {
         if (useAlternatingWeather) {
             float downfall = EclipticUtil.getDownfallFloatConstant(
                     solarTerm, biomeWeather.biomeHolder.value(), !level.isClientSide());
-            float chance = Mth.clamp(
+            float chance = Mth.clampedLerp(
                     biomeRain.getRainChance()
                             * Math.max(0.01f, downfall)
                             * (CommonConfig.Weather.rainChanceMultiplier.get() / 100f),
                     0f, 1f);
 
-            float clearScale = Mth.clamp(
+            float clearScale = Mth.clampedLerp(
                     (float) Math.sqrt((1f - chance) / Math.max(0.01f, chance)),
                     1f / 1.5f, 1.5f);
             float rainScale = 1f / clearScale;
@@ -445,12 +445,12 @@ public class WeatherManager {
             }
 
             if (clearTime == 0 && rainTime > 0 && thunderTime <= 0) {
-                float thunderChance = Mth.clamp(
+                float thunderChance = Mth.clampedLerp(
                         biomeRain.getThunderChance()
                                 * (CommonConfig.Weather.thunderChanceMultiplier.get() / 100f),
                         0f, 1f);
 
-                float thunderDelayScale = Mth.clamp(
+                float thunderDelayScale = Mth.clampedLerp(
                         (1f - thunderChance) / Math.max(0.01f, thunderChance),
                         0.2f, 5f);
                 float thunderDurationScale = 1f / thunderDelayScale;

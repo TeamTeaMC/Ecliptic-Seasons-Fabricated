@@ -8,6 +8,7 @@ import com.teamtea.eclipticseasons.api.util.SimpleUtil;
 import com.teamtea.eclipticseasons.client.util.ClientCon;
 import com.teamtea.eclipticseasons.client.util.ClientRef;
 import com.teamtea.eclipticseasons.common.core.map.MapChecker;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.AmbientSoundHandler;
@@ -29,7 +30,7 @@ import java.util.*;
 public class SeasonalBiomeAmbientSoundsHandler implements AmbientSoundHandler {
     private final LocalPlayer player;
     private final SoundManager soundManager;
-    private final BiomeManager biomeManager;
+//    private final ClientLevel biomeManager;
     private final RandomSource random;
     // private final Map<Biome, LoopSoundInstance> loopSounds = new HashMap<>();
 
@@ -41,11 +42,11 @@ public class SeasonalBiomeAmbientSoundsHandler implements AmbientSoundHandler {
     // private final List<SimplePair<Biome, LoopSeasonalSoundInstance>> loopSoundList = new ArrayList<>();
     private final Set<LoopSeasonalSoundInstance> loopSounds = new HashSet<>();
 
-    public SeasonalBiomeAmbientSoundsHandler(LocalPlayer localPlayer, SoundManager soundManager, BiomeManager biomeManager) {
+    public SeasonalBiomeAmbientSoundsHandler(LocalPlayer localPlayer, SoundManager soundManager, ClientLevel biomeManager) {
         this.random = localPlayer.level().getRandom();
         this.player = localPlayer;
         this.soundManager = soundManager;
-        this.biomeManager = biomeManager;
+//        this.biomeManager = biomeManager;
     }
 
     public void tick() {
@@ -200,7 +201,7 @@ public class SeasonalBiomeAmbientSoundsHandler implements AmbientSoundHandler {
     }
 
     private @NonNull Holder<Biome> getBiome() {
-        return this.biomeManager.getNoiseBiomeAtPosition(this.player.getX(), this.player.getY(), this.player.getZ());
+        return ClientCon.getUseLevel().getBiome(this.player.getOnPos());
     }
 
     private boolean isIndoor() {

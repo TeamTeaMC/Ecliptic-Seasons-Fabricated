@@ -75,7 +75,7 @@ public class MixinLevel implements IBiomeWeatherProvider {
         if (eclipticseasons$getTickSpeed < 1) {
             ArrayList<WeatherManager.BiomeWeather> biomeList = eclipticseasons$biomeWeathers;
             int size = biomeList == null ? 64 : biomeList.size();
-            size = (int) (size * (Mth.clamp(7f / EclipticSeasonsApi.getInstance().getLastingDaysOfEachTerm((Level) (Object) this), 0.8f, 3f)));
+            size = (int) (size * (Mth.clampedLerp(7f / EclipticSeasonsApi.getInstance().getLastingDaysOfEachTerm((Level) (Object) this), 0.8f, 3f)));
             eclipticseasons$getTickSpeed = Math.max(1, size);
         }
         return eclipticseasons$getTickSpeed;

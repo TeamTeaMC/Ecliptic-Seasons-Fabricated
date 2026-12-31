@@ -89,7 +89,7 @@ public enum Temperature implements ITranslatable {
     public static float getTemperature(float temp) {
         for (Temperature t : Temperature.collectValues()) {
             if (t.isInTemperature(temp)) {
-                return Mth.clamp((temp - t.getLimitedMin()) / (t.getLimitedMax() - t.getLimitedMin()),0,1)
+                return Mth.clampedLerp((temp - t.getLimitedMin()) / (t.getLimitedMax() - t.getLimitedMin()),0,1)
                         *1+t.ordinal();
             }
         }

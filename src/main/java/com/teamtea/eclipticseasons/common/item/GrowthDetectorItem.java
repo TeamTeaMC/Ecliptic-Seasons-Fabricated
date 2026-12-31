@@ -169,7 +169,7 @@ public class GrowthDetectorItem extends Item {
 
     public static float getHumidityGrowChance(Level level, CropGrowControl growControl, float env, CropGrowthHandler.RoomStatus roomStatus, BlockPos pos, BlockState blockState, Season season, boolean hasUpdate) {
         float result = 1;
-        env = Mth.clamp(env, 0, Humidity.collectValues().length - 1);
+        env = Mth.clampedLerp(env, 0, Humidity.collectValues().length - 1);
         if (growControl != null) {
             GrowParameter growParameter = growControl.getGrowParameter(env, blockState);
             if (growParameter != null) {

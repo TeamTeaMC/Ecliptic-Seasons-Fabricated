@@ -85,7 +85,7 @@ public enum Rainfall implements ITranslatable {
     public static float getRainfall(float rainfall) {
         for (Rainfall r : Rainfall.collectValues()) {
             if (r.isInRainfall(rainfall)) {
-                return Mth.clamp((rainfall - r.getLimitedMin()) / (r.getLimitedMax() - r.getLimitedMin()), 0, 1)
+                return Mth.clampedLerp((rainfall - r.getLimitedMin()) / (r.getLimitedMax() - r.getLimitedMin()), 0, 1)
                         * 1 + r.ordinal();
             }
         }

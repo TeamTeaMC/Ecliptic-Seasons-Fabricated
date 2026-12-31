@@ -261,9 +261,9 @@ public class ParticleUtil {
                                         (double) pos.getX() + d7,
                                         (double) pos.getY() + d8,
                                         (double) pos.getZ() + d9,
-                                        Mth.clamp(d4 - 0.5D, -0.25f, 0.25f),
+                                        Mth.clampedLerp(d4 - 0.5D, -0.25f, 0.25f),
                                         (d5 - 0.5D) * 0.75,
-                                        Mth.clamp(d6 - 0.5D, -0.25f, 0.25f)
+                                        Mth.clampedLerp(d6 - 0.5D, -0.25f, 0.25f)
                                 );
                             } else {
                                 List<Identifier> Identifiers = leafInfo.sprites().get(ClientCon.nowSolarTerm);
@@ -275,9 +275,9 @@ public class ParticleUtil {
                                                     (double) pos.getX() + d7,
                                                     (double) pos.getY() + d8,
                                                     (double) pos.getZ() + d9,
-                                                    Mth.clamp(d4 - 0.5D, -0.25f, 0.25f),
+                                                    Mth.clampedLerp(d4 - 0.5D, -0.25f, 0.25f),
                                                     (d5 - 0.5D) * 0.75,
-                                                    Mth.clamp(d6 - 0.5D, -0.25f, 0.25f),
+                                                    Mth.clampedLerp(d6 - 0.5D, -0.25f, 0.25f),
                                                     ColorParticleOption.create(ParticleRegistry.FALLEN_LEAVES, finalColor1),
                                                     textureAtlas.getSprite(Identifier)));
                                 }

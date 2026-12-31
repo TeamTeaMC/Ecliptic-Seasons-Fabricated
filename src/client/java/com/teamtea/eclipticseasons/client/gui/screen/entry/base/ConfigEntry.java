@@ -129,7 +129,7 @@ public abstract class ConfigEntry {
         // if (syncType == SyncType.CLIENT)
         {
             builder.withSprite((cycleButton, value) ->
-                    SpritesConstant.getClientSprites().get(cycleButton.isActive(), cycleButton.isHoveredOrFocused()));
+                    SpritesConstant.getClientSprites().get(cycleButton.isActive(), cycleButton.isHovered() || cycleButton.isFocused()));
         }
     }
 

@@ -16,7 +16,6 @@ import net.minecraft.sounds.Music;
 import net.minecraft.world.attribute.BackgroundMusic;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.NonNull;
 
@@ -36,7 +35,7 @@ public class SeasonalBackgroundMusicSelectManager {
         boolean isDayNow = ClientCon.isDay;
 
         if (MapChecker.isValidDimension(level)) {
-            Holder<Biome> biome = getBiome(level.getBiomeManager(), containing);
+            Holder<Biome> biome = getBiome(level, containing);
 
             boolean raining = level.isRaining();
             TimePeriod timePeriod = TimePeriod.fromTimeOfDay(SimpleUtil.getTimeOfDay(level));
@@ -95,8 +94,8 @@ public class SeasonalBackgroundMusicSelectManager {
         return music != null ? music : originalMusic;
     }
 
-    private static @NonNull Holder<Biome> getBiome(BiomeManager biomeManager, @UnknownNullability BlockPos pos) {
-        return biomeManager.getNoiseBiomeAtPosition(pos.getX(), pos.getY(), pos.getZ());
+    private static @NonNull Holder<Biome> getBiome(Level biomeManager, @UnknownNullability BlockPos pos) {
+        return biomeManager.getBiome(pos.getX(), pos.getY(), pos.getZ());
     }
 
 

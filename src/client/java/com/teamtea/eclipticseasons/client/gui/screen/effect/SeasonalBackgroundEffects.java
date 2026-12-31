@@ -389,7 +389,7 @@ public class SeasonalBackgroundEffects {
                 particle.age / 0.8F,
                 (particle.lifetime - particle.age) / 0.8F
         );
-        return alpha(particle.color, opacity * Mth.clamp(edge, 0F, 1F));
+        return alpha(particle.color, opacity * Mth.clampedLerp(edge, 0F, 1F));
     }
 
     protected static float pixelPosition(float value) {
@@ -401,7 +401,7 @@ public class SeasonalBackgroundEffects {
     }
 
     protected static int alpha(int color, float opacity) {
-        return Mth.clamp((int) (opacity * 255), 0, 255) << 24
+        return ((int)Mth.clampedLerp((int) (opacity * 255), 0, 255)) << 24
                 | color & 0xFFFFFF;
     }
 

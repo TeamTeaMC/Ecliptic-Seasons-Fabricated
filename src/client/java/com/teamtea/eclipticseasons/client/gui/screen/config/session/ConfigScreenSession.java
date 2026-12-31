@@ -2,9 +2,9 @@ package com.teamtea.eclipticseasons.client.gui.screen.config.session;
 
 import com.teamtea.eclipticseasons.EclipticSeasons;
 import com.teamtea.eclipticseasons.client.gui.screen.ConfigScreenContext;
-import net.neoforged.fml.config.ConfigTracker;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.fml.config.ConfigTracker;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
 import net.fabricmc.loader.api.FabricLoader;
 import net.neoforged.neoforge.common.ModConfigSpec;
 

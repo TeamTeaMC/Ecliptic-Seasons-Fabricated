@@ -91,8 +91,8 @@ public class ReUVBakedQuad {
             du *= lenU;
             dv *= lenV;
 
-            du = Mth.clamp(du, 0f, 1f);
-            dv = Mth.clamp(dv, 0f, 1f);
+            du = Mth.clampedLerp(du, 0f, 1f);
+            dv = Mth.clampedLerp(dv, 0f, 1f);
 
             mutableQuad.setUv(i,
                     this.texture.getU(du),

@@ -36,8 +36,8 @@ public class TitleEntry extends ConfigEntry {
         }
 
         @Override
-        public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+        public void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
+            super.extractWidgetRenderState(graphics);
             int x = getX();
             int lineY = getY() + getHeight() / 2 + getFont().lineHeight / 2;
             graphics.fill(x - 5, lineY, x + this.textWidth + 5, lineY + 1, 0x668FBF83);

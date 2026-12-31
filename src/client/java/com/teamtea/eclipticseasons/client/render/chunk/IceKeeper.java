@@ -73,8 +73,8 @@ public class IceKeeper {
                 );
             }
             level.playSound(ClientCon.agent.getCameraEntity(), blockPos, Blocks.ICE.defaultBlockState()
-                    .getSoundType()
-                    .getBreakSound(), SoundSource.BLOCKS, 0.35F, 0.65f);
+                    .getSounds(level).breakSound().orElseThrow()
+                    , SoundSource.BLOCKS, 0.35F, 0.65f);
 
         }
     }

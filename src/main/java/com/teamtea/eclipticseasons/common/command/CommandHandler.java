@@ -1,9 +1,7 @@
 package com.teamtea.eclipticseasons.common.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Either;
@@ -20,7 +18,6 @@ import com.teamtea.eclipticseasons.common.core.SolarHolders;
 import com.teamtea.eclipticseasons.common.core.biome.WeatherManager;
 import com.teamtea.eclipticseasons.common.core.map.MapChecker;
 import com.teamtea.eclipticseasons.common.core.solar.SolarDataManager;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.teamtea.eclipticseasons.common.misc.MapExporter;
 import com.teamtea.eclipticseasons.common.network.SimpleNetworkHandler;
 import com.teamtea.eclipticseasons.common.network.message.EmptyMessage;
@@ -29,11 +26,13 @@ import com.teamtea.eclipticseasons.common.registry.ESRegistries;
 import com.teamtea.eclipticseasons.config.CommonConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
-import net.minecraft.commands.arguments.ResourceOrTagArgument;
+//import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.*;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -45,6 +44,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.biome.Biome;
 
 
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
@@ -62,11 +62,10 @@ public class CommandHandler {
 
 
     public static void onRegisterCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection commandSelection) {
-
         for (String modId : EclipticSeasonsApi.MODID_LIST) {
             dispatcher.register(Commands.literal(modId)
                     .then(Commands.literal("debug")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                             .then(Commands.literal("reset")
                                     .then(Commands.literal("surface_biome_cache")
                                             .executes(context -> {
@@ -83,10 +82,10 @@ public class CommandHandler {
                             )
                     )
                     .then(Commands.literal("solar")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                             .then(Commands.literal("set")
-                                    .then(Commands.argument("day", IntegerArgumentType.integer())
-                                            .executes(commandContext -> setDay(commandContext.getSource(), IntegerArgumentType.getInteger(commandContext, "day")))))
+                                    .then(Commands.argument("day", IntegerArgument.integer())
+                                            .executes(commandContext -> setDay(commandContext.getSource(), IntegerArgument.getInteger(commandContext, "day")))))
                             .then(Commands.literal("get")
                                     .executes(commandContext -> {
                                         int solar = EclipticUtil.getNowSolarDay(commandContext.getSource().getLevel());
@@ -95,8 +94,8 @@ public class CommandHandler {
                                     })
                             )
                             .then(Commands.literal("setSnowTempChange")
-                                    .then(Commands.argument("tempChange", FloatArgumentType.floatArg(-0.25f, 0.25f))
-                                            .executes(commandContext -> setTempChange(commandContext.getSource(), FloatArgumentType.getFloat(commandContext, "tempChange")))))
+                                    .then(Commands.argument("tempChange", FloatArgument.floatArg(-0.25f, 0.25f))
+                                            .executes(commandContext -> setTempChange(commandContext.getSource(), FloatArgument.getFloat(commandContext, "tempChange")))))
                             .then(Commands.literal("getSnowTempChange")
                                     .executes(commandContext -> {
                                         float snowTempChange = EclipticUtil.getSnowTempChange(commandContext.getSource().getLevel());
@@ -105,32 +104,36 @@ public class CommandHandler {
                                     })
                             )
                             .then(Commands.literal("setTerm")
-                                    .then(Commands.argument("term", StringArgumentType.word()).suggests((context, builder) -> {
+                                    .then(Commands.argument("term", StringArgument.word()).suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
                                                         String pre = "";
+
                                                         try {
                                                             pre = context.getArgument("term", String.class);
-                                                        } catch (IllegalArgumentException e) {
-                                                            // e.printStackTrace();
+                                                        } catch (IllegalArgumentException ignored) {
                                                         }
+
                                                         String finalPre = pre;
+
                                                         for (SolarTerm solarTerm : SolarTerm.collectValues()) {
                                                             if (solarTerm != SolarTerm.NONE) {
                                                                 MutableComponent translation = solarTerm.getTranslation();
                                                                 String s = solarTerm.getName();
+
                                                                 if (s.contains(finalPre.toLowerCase(Locale.ROOT))) {
                                                                     builder.suggest(s, Component.translatable("%s%s%s%s",
-                                                                            Component.literal("[").withStyle(ChatFormatting.WHITE),
-                                                                            translation.withStyle(solarTerm.getSeason().getColor()).withStyle(ChatFormatting.WHITE),
-                                                                            Component.literal("] ").withStyle(ChatFormatting.WHITE)
-                                                                            , solarTerm.getAlternationText()));
+                                                                            Component.literal("["),
+                                                                            translation,
+                                                                            Component.literal("] "),
+                                                                            solarTerm.getAlternationText()
+                                                                    ));
                                                                 }
                                                             }
                                                         }
 
                                                         return builder.buildFuture();
-                                                    })
+                                                    }))
                                                     .executes(commandContext -> {
-                                                        String s = StringArgumentType.getString(commandContext, "term");
+                                                        String s = StringArgument.getString(commandContext, "term");
                                                         SolarTerm ss = null;
                                                         for (SolarTerm solarTerm : SolarTerm.collectValues()) {
                                                             if (solarTerm.getName().equals(s)) {
@@ -141,9 +144,9 @@ public class CommandHandler {
                                                         int day = ss.ordinal() * CommonConfig.Season.lastingDaysOfEachTerm.get();
                                                         return setDay(commandContext.getSource(), day);
                                                     })
-                                                    .then(Commands.argument("find_next", BoolArgumentType.bool())
+                                                    .then(Commands.argument("find_next", BooleanArgument.bool())
                                                             .executes(commandContext -> {
-                                                                String s = StringArgumentType.getString(commandContext, "term");
+                                                                String s = StringArgument.getString(commandContext, "term");
                                                                 SolarTerm ss = null;
                                                                 for (SolarTerm solarTerm : SolarTerm.collectValues()) {
                                                                     if (solarTerm.getName().equals(s)) {
@@ -158,7 +161,7 @@ public class CommandHandler {
                                                                 int currentTermIndex = EclipticSeasonsApi.getInstance().getSolarTerm(level).ordinal();
                                                                 int targetTermIndex = ss.ordinal();
 
-                                                                boolean nextClosest = BoolArgumentType.getBool(commandContext, "find_next");
+                                                                boolean nextClosest = BooleanArgument.getBool(commandContext, "find_next");
                                                                 int yearIndex = nextClosest ? currentYearIndex : 0;
                                                                 if (nextClosest && targetTermIndex < currentTermIndex) {
                                                                     yearIndex++;
@@ -211,67 +214,72 @@ public class CommandHandler {
                                     })
                             )
                             .then(Commands.literal("add")
-                                    .then(Commands.argument("day", IntegerArgumentType.integer()).executes(commandContext -> addDay(commandContext.getSource(), IntegerArgumentType.getInteger(commandContext, "day"))))))
+                                    .then(Commands.argument("day", IntegerArgument.integer()).executes(commandContext -> addDay(commandContext.getSource(), IntegerArgument.getInteger(commandContext, "day"))))))
                     .then(Commands.literal("weather")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                            .then(Commands.argument("biome", ResourceOrTagArgument.resourceOrTag(commandBuildContext, Registries.BIOME))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                            .then(Commands.argument("biome", ResourceOrTagArgument.resourceOrTag(Registries.BIOME))
                                     .then(Commands.literal("rain")
                                             .executes((commandContext) -> setBiomeRain(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), true, false))
-                                            .then(Commands.argument("effect", ResourceKeyArgument.key(ESRegistries.WEATHER_EFFECT))
+                                            .then(Commands.argument("effect", ResourceOrTagArgument.resourceOrTag(ESRegistries.WEATHER_EFFECT))
                                                     .executes((commandContext) -> {
                                                         setBiomeRain(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), true, false);
-                                                        return setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceKeyArgument.resolveKey(commandContext, "effect", ESRegistries.WEATHER_EFFECT, ERROR_WEATHER_EFFECT));
+                                                        return setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceOrTagArgument.getResourceOrTag(commandContext, "effect", ESRegistries.WEATHER_EFFECT).unwrap().orThrow());
                                                     }))
                                     )
                                     .then(Commands.literal("thunder")
                                             .executes((commandContext) -> setBiomeRain(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), true, true))
-                                            .then(Commands.argument("effect", ResourceKeyArgument.key(ESRegistries.WEATHER_EFFECT))
+                                            .then(Commands.argument("effect", ResourceOrTagArgument.resourceOrTag(ESRegistries.WEATHER_EFFECT))
                                                     .executes((commandContext) -> {
                                                         setBiomeRain(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), true, true);
-                                                        return setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceKeyArgument.resolveKey(commandContext, "effect", ESRegistries.WEATHER_EFFECT, ERROR_WEATHER_EFFECT));
+                                                        return setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceOrTagArgument.getResourceOrTag(commandContext, "effect", ESRegistries.WEATHER_EFFECT).unwrap().orThrow());
                                                     }))
                                     )
                                     .then(Commands.literal("clear")
                                             .executes((commandContext) -> setBiomeRain(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), false, false)))
                                     .then(Commands.literal("snow_depth")
-                                            .then(Commands.argument("depth", IntegerArgumentType.integer(0, 100))
-                                                    .executes((commandContext) -> setSnowDepth(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), IntegerArgumentType.getInteger(commandContext, "depth"))))
+                                            .then(Commands.argument("depth", IntegerArgument.integer(0, 100))
+                                                    .executes((commandContext) -> setSnowDepth(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), IntegerArgument.getInteger(commandContext, "depth"))))
                                     ).then(Commands.literal("effect")
                                             .then(Commands.literal("clear").executes(context -> setEffect(context.getSource(), ResourceOrTagArgument.getResourceOrTag(context, "biome", Registries.BIOME), null)))
-                                            .then(Commands.argument("effect", ResourceKeyArgument.key(ESRegistries.WEATHER_EFFECT))
-                                                    .executes((commandContext) -> setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceKeyArgument.resolveKey(commandContext, "effect", ESRegistries.WEATHER_EFFECT, ERROR_WEATHER_EFFECT))))
+                                            .then(Commands.argument("effect", ResourceOrTagArgument.resourceOrTag(ESRegistries.WEATHER_EFFECT))
+                                                    .executes((commandContext) -> setEffect(commandContext.getSource(), ResourceOrTagArgument.getResourceOrTag(commandContext, "biome", Registries.BIOME), ResourceOrTagArgument.getResourceOrTag(commandContext, "effect", ESRegistries.WEATHER_EFFECT).unwrap().orThrow())))
                                     )
                             )
                     )
                     .then(Commands.literal("export")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                             .then(Commands.literal("biome_map")
                                     .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes((stackCommandContext) ->
                                             MapExporter.exportMap(stackCommandContext.getSource(), BlockPosArgument.getLoadedBlockPos(stackCommandContext, "pos")))))
 
                             .then(Commands.literal("humid_charts")
-                                    .then(Commands.argument("namespace", StringArgumentType.word())
-                                            .suggests((context, builder) -> {
-                                                String pre = "";
-                                                try {
-                                                    pre = context.getArgument("namespace", String.class);
-                                                } catch (IllegalArgumentException e) {
-                                                    // e.printStackTrace();
-                                                }
-                                                Registry<Biome> biomes = context.getSource().getLevel().registryAccess().lookupOrThrow(Registries.BIOME);
-                                                Set<String> collect = biomes.keySet().stream().map(Identifier::getNamespace).collect(Collectors.toSet());
+                                    .then(Commands.argument("namespace", StringArgument.word())
+                                            .suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+                                        String pre = "";
 
-                                                for (String s : collect) {
-                                                    if (s.contains(pre)) {
-                                                        builder.suggest(s);
-                                                    }
-                                                }
+                                        try {
+                                            pre = context.getArgument("namespace", String.class);
+                                        } catch (IllegalArgumentException ignored) {
+                                        }
 
-                                                return builder.buildFuture();
-                                            }).executes((stackCommandContext) ->
+                                        Registry<Biome> biomes =
+                                                server.registryAccess().lookupOrThrow(Registries.BIOME);
+
+                                        Set<String> collect = biomes.keySet().stream()
+                                                .map(Identifier::getNamespace)
+                                                .collect(Collectors.toSet());
+
+                                        for (String s : collect) {
+                                            if (s.contains(pre)) {
+                                                builder.suggest(s);
+                                            }
+                                        }
+
+                                        return builder.buildFuture();
+                                    })).executes((stackCommandContext) ->
                                             {
                                                 try {
-                                                    String s = StringArgumentType.getString(stackCommandContext, "namespace");
+                                                    String s = StringArgument.getString(stackCommandContext, "namespace");
                                                     SimpleUtil.exportHumidityChart(stackCommandContext.getSource().getLevel(), s);
                                                     stackCommandContext.getSource().sendSuccess(() ->
                                                                     Component.literal("Can find them in " + "%s/humid/%s".formatted(EclipticSeasonsApi.MODID, s))

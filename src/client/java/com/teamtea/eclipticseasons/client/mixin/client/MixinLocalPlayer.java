@@ -30,6 +30,6 @@ public abstract class MixinLocalPlayer implements BasicWeather {
     private void eclipticseasons$init(CallbackInfo ci, @Local(argsOnly = true) Minecraft minecraft,
                                       @Local(argsOnly = true) ClientLevel clientLevel) {
         if (ClientConfig.Sound.naturalSound.get() && MapChecker.isValidDimension(clientLevel))
-            ambientSoundHandlers.add(new SeasonalBiomeAmbientSoundsHandler((LocalPlayer) (Object) this, minecraft.getSoundManager(), clientLevel.getBiomeManager()));
+            ambientSoundHandlers.add(new SeasonalBiomeAmbientSoundsHandler((LocalPlayer) (Object) this, minecraft.getSoundManager(), clientLevel));
     }
 }

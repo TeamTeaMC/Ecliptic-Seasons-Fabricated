@@ -56,7 +56,7 @@ public class MapExporter {
                     // biome=biome.is(Biomes.THE_VOID)?biome:
                     //         level.registryAccess().holderOrThrow(Biomes.THE_VOID);
                 } else if (!MapChecker.isLoadNearBy(level, biomePos)
-                        && biome == level.getUncachedNoiseBiome(pos.getX() >> 2, pos.getY() >> 2, pos.getZ() >> 2)) {
+                        && biome == level.getUncachedBiome(pos.getX(), pos.getY(), pos.getZ())) {
                     color = Color.LIGHT_GRAY;
                     biome = null;
                 } else if (biome.is(Biomes.PLAINS)) {

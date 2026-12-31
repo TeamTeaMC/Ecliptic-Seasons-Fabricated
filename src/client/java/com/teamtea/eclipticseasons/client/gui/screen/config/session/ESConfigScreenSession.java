@@ -7,7 +7,7 @@ import com.teamtea.eclipticseasons.config.sync.ESConfigToServerPayload;
 import com.teamtea.eclipticseasons.config.sync.SyncType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.permissions.Permissions;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 

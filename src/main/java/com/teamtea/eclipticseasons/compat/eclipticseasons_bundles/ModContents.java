@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.fabric.impl.resource.ResourceLoaderImpl;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.Locale;
@@ -19,7 +19,7 @@ public class ModContents {
     public static void registerBuiltinResourcePacks() {
         var modContainer = Platform.getModFile(EclipticSeasonsBundles.MODID);
         if (modContainer.isPresent()) {
-            CommentedFileConfig oldConfig = CommentedFileConfig.builder(FabricLoader.getInstance().getConfigDir().resolve(EclipticSeasons.defaultConfigName(ModConfig.Type.COMMON, EclipticSeasonsBundles.MODID)))
+            CommentedFileConfig oldConfig = CommentedFileConfig.builder(FabricLoader.getInstance().getConfigDir().resolve(EclipticSeasons.defaultConfigName(ModConfig.Type.LOCAL, EclipticSeasonsBundles.MODID)))
                     .preserveInsertionOrder().build();
             oldConfig.load();
 

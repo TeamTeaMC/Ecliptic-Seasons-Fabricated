@@ -93,7 +93,7 @@ dependencies {
 	implementation "maven.modrinth:forge-config-api-port:m3XFVcWH"
 
 	compileOnly "maven.modrinth:modmenu:22.0.0-rc.3"
-	compileOnly "maven.modrinth:configured:v1.9.8mc26.4.1"
+//	compileOnly "maven.modrinth:configured:v1.9.8mc26.4.1"
 //	implementation "curse.maven:cardinal-components-api-318449:7909405"
 
 	compileOnly "maven.modrinth:distanthorizons:3.5.0-26.4.1"

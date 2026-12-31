@@ -180,7 +180,7 @@ public class NotHolderSet<T> implements ICustomHolderSet<T> {
 
                 @Override
                 public NotHolderSet<T> decode(RegistryFriendlyByteBuf buf) {
-                    return new NotHolderSet<>(buf.registryAccess().lookupOrThrow(registryKey), holderSetCodec.decode(buf));
+                    return new NotHolderSet<>(buf.registries().lookupOrThrow(registryKey), holderSetCodec.decode(buf));
                 }
 
                 @Override

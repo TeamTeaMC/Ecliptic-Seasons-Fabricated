@@ -52,7 +52,7 @@ public class ButterflyParticle extends FireflyParticle {
 
         if (ageF > fadeStart) {
             float k = 1.0f - (ageF - fadeStart) / (this.lifetime - fadeStart);
-            k = Mth.clamp(k, 0.0f, 1.0f);
+            k = Mth.clampedLerp(k, 0.0f, 1.0f);
             size *= k;
         }
 

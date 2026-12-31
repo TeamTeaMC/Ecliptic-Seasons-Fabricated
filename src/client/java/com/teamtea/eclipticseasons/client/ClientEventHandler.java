@@ -41,6 +41,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -51,6 +52,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -92,7 +94,7 @@ public final class ClientEventHandler {
             }
             if (itemStack.getItem() instanceof SpawnEggItem blockItem) {
                 list.addAll(AnimalHooks.getBreedInfo(
-                        blockItem.getType(itemStack)));
+                        TypedEntityData.getType(itemStack)));
             }
         }
     }
@@ -189,7 +191,7 @@ public final class ClientEventHandler {
         for (String modid : EclipticSeasonsApi.MODID_LIST) {
             dispatcher.register(ClientCommands.literal(modid + "c")
                     .then(ClientCommands.literal("c_export")
-                            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                             .then(ClientCommands.argument("pos", BlockPosArgument.blockPos()).executes((stackCommandContext) ->
                                     MapExporter.exportMap((CommandSourceStack) stackCommandContext.getSource(), BlockPosArgument.getBlockPos((CommandContext) stackCommandContext, "pos"))))
                     )

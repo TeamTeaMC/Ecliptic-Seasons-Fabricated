@@ -76,7 +76,7 @@ public enum Humidity implements ITranslatable {
     }
 
     public static Humidity getHumid(float humid) {
-        return Humidity.collectValues()[Mth.floor(Mth.clamp(humid, 0, Humidity.collectValues().length - 1))];
+        return Humidity.collectValues()[Mth.floor(Mth.clampedLerp(humid, 0, Humidity.collectValues().length - 1))];
     }
 
     @Deprecated
@@ -107,8 +107,8 @@ public enum Humidity implements ITranslatable {
             return getHumid(rainfall, temperature).ordinal();
         float t = Temperature.getTemperature(temperature);
         float r = Rainfall.getRainfall(rainfall);
-        float rNorm = Mth.clamp(r / Rainfall.collectValues().length, 0f, 1f);
-        float tNorm = Mth.clamp(t / Temperature.collectValues().length, 0f, 1f);
+        float rNorm = Mth.clampedLerp(r / Rainfall.collectValues().length, 0f, 1f);
+        float tNorm = Mth.clampedLerp(t / Temperature.collectValues().length, 0f, 1f);
         return Math.max(0, rNorm - Math.abs(rNorm - tNorm) / 2f) * Humidity.collectValues().length;
     }
 

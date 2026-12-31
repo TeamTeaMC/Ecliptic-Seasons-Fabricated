@@ -33,7 +33,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import warp.net.neoforged.neoforge.event.TagsUpdatedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -142,9 +142,9 @@ public class EclipticSeasons implements ModInitializer {
     public void onInitialize() {
         ConfigMigrator.init();
 
-        fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.COMMON, CommonConfig.COMMON_CONFIG);
-        fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG);
-        fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.STARTUP, StartConfig.START_CONFIG);
+        fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.LOCAL, CommonConfig.COMMON_CONFIG);
+        fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.CLIENT, ClientConfig.CLIENT_CONFIG);
+        fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.STARTUP, StartConfig.START_CONFIG);
 
         // not work
         // fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents.loading(MODID).register(CommonConfig::UpdateConfig);

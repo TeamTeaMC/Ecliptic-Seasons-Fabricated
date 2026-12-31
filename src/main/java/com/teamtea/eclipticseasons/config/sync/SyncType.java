@@ -6,7 +6,7 @@ import com.teamtea.eclipticseasons.config.StartConfig;
 import io.netty.buffer.ByteBuf;
 import lombok.Getter;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.Locale;

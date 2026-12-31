@@ -39,7 +39,7 @@ public class LoopSeasonalSoundInstance extends AbstractTickableSoundInstance {
             this.fadeDirection = 0;
         }
         this.fade += this.fadeDirection;
-        this.volume = Mth.clamp((float) this.fade / 40.0F, 0.0F, 1.0F);
+        this.volume = Mth.clampedLerp((float) this.fade / 40.0F, 0.0F, 1.0F);
         this.lastTickTime = System.currentTimeMillis();
     }
 

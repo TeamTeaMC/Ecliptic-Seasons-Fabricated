@@ -7,8 +7,8 @@ import com.teamtea.eclipticseasons.client.gui.screen.config.ConfigScreenText;
 import com.teamtea.eclipticseasons.client.gui.screen.config.source.ModConfigEntrySource;
 import com.teamtea.eclipticseasons.compat.eclipticseasons_bundles.EclipticSeasonsBundles;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
 
 public class BundlesScreenDefinition implements ConfigScreenDefinition {
 

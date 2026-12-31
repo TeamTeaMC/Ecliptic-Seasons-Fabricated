@@ -15,9 +15,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -31,6 +33,11 @@ public record SeasonCondition(Slice require) implements LootItemCondition {
     @Override
     public MapCodec<? extends LootItemCondition> codec() {
         return CODEC;
+    }
+
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
     }
 
     @Override
@@ -65,6 +72,11 @@ public record SeasonCondition(Slice require) implements LootItemCondition {
             }
         }
         return false;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
+
     }
 
 

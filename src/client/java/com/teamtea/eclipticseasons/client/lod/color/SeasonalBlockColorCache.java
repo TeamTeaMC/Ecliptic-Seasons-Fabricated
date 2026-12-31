@@ -292,7 +292,7 @@ public class SeasonalBlockColorCache {
                 1.0D / 2.4D
         ) - 0.055D;
 
-        return Mth.clamp(
+        return (int) Mth.clampedLerp(
                 (int) Math.round(srgb * 255.0D),
                 0,
                 255

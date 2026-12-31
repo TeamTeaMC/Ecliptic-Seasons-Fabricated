@@ -1,7 +1,7 @@
 package com.teamtea.eclipticseasons.client.gui.screen.config.session;
 
 import com.teamtea.eclipticseasons.config.sync.SyncType;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 
 import java.util.Set;
 

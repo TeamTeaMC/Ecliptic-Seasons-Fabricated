@@ -527,7 +527,7 @@ public class ExtraModelManager {
     }
 
     public static BlockStateModel getSnowLayerModel(int layers) {
-        int clampedLayers = Mth.clamp(layers, 1, 8);
+        int clampedLayers = (int) Mth.clampedLerp(layers, 1, 8);
         BlockState snowState = Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, clampedLayers);
         return models.blockStateModels().get(snowState);
     }

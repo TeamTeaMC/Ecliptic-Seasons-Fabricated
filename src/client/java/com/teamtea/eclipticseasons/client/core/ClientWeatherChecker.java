@@ -22,7 +22,7 @@ public class ClientWeatherChecker {
     // 0-》15
     public static int ModifySnowAmount(int constant, float pPartialTick, Level level) {
         if (level == null) return constant;
-        return (int) (constant * Mth.clamp(level.getRainLevel(pPartialTick) * 0.6f, 0.6f, 1f) * getAmount());
+        return (int) (constant * Mth.clampedLerp(level.getRainLevel(pPartialTick) * 0.6f, 0.6f, 1f) * getAmount());
     }
 
     public static float modifyVolume(SoundEvent soundEvent, float pVolume, Level level) {

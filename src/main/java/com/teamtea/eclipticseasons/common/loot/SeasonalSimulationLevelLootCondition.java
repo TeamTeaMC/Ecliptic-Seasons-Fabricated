@@ -6,8 +6,11 @@ import com.teamtea.eclipticseasons.api.EclipticSeasonsApi;
 import com.teamtea.eclipticseasons.api.constant.simulation.SeasonalSimulationLevel;
 import lombok.Data;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.Validatable;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public record SeasonalSimulationLevelLootCondition(SeasonalSimulationLevel level) implements LootItemCondition {
 
@@ -23,12 +26,21 @@ public record SeasonalSimulationLevelLootCondition(SeasonalSimulationLevel level
     }
 
     @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
     public boolean test(LootContext context) {
         return EclipticSeasonsApi.getInstance().getSeasonalSimulationLevel().enable(level);
     }
 
     public static Builder instance(SeasonalSimulationLevel level) {
         return new Builder(level);
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     @Data

@@ -14,6 +14,6 @@ public class ThinIceBlock extends IceBlock implements SimpleWaterloggedBlock {
 
     @Override
     protected @NonNull FluidState getFluidState(@NonNull BlockState state) {
-        return Fluids.WATER.getSource().defaultFluidState();
+        return Fluids.WATER.getSource();
     }
 }

@@ -19,11 +19,13 @@ import com.teamtea.eclipticseasons.client.gui.screen.widget.SuggestWidget;
 import com.teamtea.eclipticseasons.client.gui.screen.widget.WoodenButtonWidget;
 import com.teamtea.eclipticseasons.client.util.ClientCon;
 import com.teamtea.eclipticseasons.common.core.solar.extra.FixedSolarDataManagerLocal;
+import com.teamtea.eclipticseasons.compat.Platform;
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ScrollableLayout;
 import net.minecraft.client.gui.components.StringWidget;
@@ -31,14 +33,13 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvents;
 import net.fabricmc.loader.api.ModContainer;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -206,7 +207,7 @@ public class ESModConfigScreen extends Screen {
     protected WoodenButtonWidget createClassicScreenButton() {
         return WoodenButtonWidget.simple(120,
                 screenText.classicScreen(), button -> {
-                    ConfigurationScreen configurationScreen = new ConfigurationScreen(EclipticSeasonsApi.MODID, ESModConfigScreen.this.parent);
+                    ConfigurationScreen configurationScreen = new ConfigurationScreen(Platform.getModFile(EclipticSeasonsApi.MODID).get(), ESModConfigScreen.this.parent);
                     Minecraft.getInstance().setScreenAndShow(configurationScreen);
                 });
     }
@@ -326,10 +327,10 @@ public class ESModConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    protected void extractBlurredBackground(GuiGraphicsExtractor graphics) {
+        super.extractBlurredBackground(graphics);
         renderMenuBackground(graphics);
-        renderBackgroundEffect(graphics, a);
+        renderBackgroundEffect(graphics);
         renderBackgroundPanels(graphics);
     }
 
@@ -353,7 +354,7 @@ public class ESModConfigScreen extends Screen {
         int drawX = (width - drawWidth) / 2;
         int drawY = (height - drawHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, MENU_BACKGROUND.get(season),
+        graphics.blit(GuiPipeline.TEXTURED, MENU_BACKGROUND.get(season),
                 drawX, drawY,
                 0.0F, 0.0F,
                 drawWidth, drawHeight,
@@ -362,7 +363,7 @@ public class ESModConfigScreen extends Screen {
         );
     }
 
-    protected void renderBackgroundEffect(GuiGraphicsExtractor graphics, float a) {
+    protected void renderBackgroundEffect(GuiGraphicsExtractor graphics) {
         backgroundEffects.render(graphics);
     }
 

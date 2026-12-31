@@ -12,10 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
-import net.neoforged.fml.config.ConfigTracker;
+import fuzs.forgeconfigapiport.fabric.fml.config.ConfigTracker;
 import net.neoforged.fml.config.IConfigSpec;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.config.ModConfigs;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfigs;
 import warp.net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.io.ByteArrayInputStream;
@@ -37,7 +37,7 @@ public class ESConfigSync {
 
     public List<ESConfigFilePayload> syncConfigs(boolean isLocal) {
         final Map<String, byte[]> configData = new ConcurrentHashMap<>();
-        for (ModConfig modConfig : ModConfigs.getConfigSet(ModConfig.Type.COMMON)) {
+        for (ModConfig modConfig : ModConfigs.getConfigSet(ModConfig.Type.LOCAL)) {
             for (IConfigSpec iConfigSpec : specShouldSync) {
                 if (iConfigSpec == modConfig.getSpec()) {
                     try {

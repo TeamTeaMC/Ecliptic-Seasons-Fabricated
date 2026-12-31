@@ -71,7 +71,7 @@ public class ExtendHolderSetCodec<E> implements Codec<HolderSet<E>> {
     @Override
     public <T> DataResult<Pair<HolderSet<E>, T>> decode(DynamicOps<T> ops, T input) {
         if (ops instanceof RegistryOps<T> registryOps) {
-            Optional<HolderGetter<E>> registryOptional = registryOps.getter(this.registryKey);
+            Optional<? extends HolderGetter<E>> registryOptional = registryOps.getter(this.registryKey);
             if (registryOptional.isPresent()) {
                 HolderGetter<E> registry = registryOptional.get();
                 // Neo: use the wrapped codec to decode custom/tag/list instead of just tag/list
@@ -103,7 +103,7 @@ public class ExtendHolderSetCodec<E> implements Codec<HolderSet<E>> {
 
     public <T> DataResult<T> encode(HolderSet<E> input, DynamicOps<T> ops, T prefix) {
         if (ops instanceof RegistryOps<T> registryOps) {
-            Optional<HolderGetter<E>> maybeOwner = registryOps.getter(this.registryKey);
+            Optional<? extends HolderGetter<E>> maybeOwner = registryOps.getter(this.registryKey);
             if (maybeOwner.isPresent()) {
                 if (!input.canSerializeIn(maybeOwner.get())) {
                     return DataResult.error(() -> "HolderSet " + input + " is not valid in current registry set");

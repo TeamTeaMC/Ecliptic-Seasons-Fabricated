@@ -100,7 +100,7 @@ public class SolarDataManager extends SavedData {
 
     protected float createTempChange(Level level) {
         return isValidDimension() ?
-                (float) Mth.clamp((level.getRandom().nextGaussian() * (0.25f / 2f)), -0.25f, 0.25f) : 0;
+                (float) Mth.clampedLerp((level.getRandom().nextGaussian() * (0.25f / 2f)), -0.25f, 0.25f) : 0;
     }
 
     CompoundTag nbt;

@@ -20,7 +20,7 @@ public abstract class MixinWeatherEffectRenderer {
 
     @ModifyArg(
             method = {"prepare"},
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/TextureManager;getTexture(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/TextureManager;getTexture(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/TextureHandle;")
     )
     private Identifier eclipticseasons$renderSnowAndRain_rebindingTexture(
             Identifier location) {
