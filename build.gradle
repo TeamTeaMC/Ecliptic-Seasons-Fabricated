@@ -80,23 +80,23 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	implementation "maven.modrinth:voxy:0.2.20-beta"
-	implementation "maven.modrinth:sodium:mc26.3-0.9.3-fabric"
-	implementation "maven.modrinth:iris:1.11.7+26.3-fabric"
+	compileOnly "maven.modrinth:voxy:0.2.20-beta"
+	implementation "maven.modrinth:sodium:mc26.4-0.9.4-fabric"
+	implementation "maven.modrinth:iris:1.12.5+26.4.1-fabric"
 
-	implementation "maven.modrinth:jade:26.3.0+fabric"
+	implementation "maven.modrinth:jade:26.4.3+fabric"
 
 	// https://mvnrepository.com/artifact/org.projectlombok/lombok
 	compileOnly 'org.projectlombok:lombok:1.18.42'
 	annotationProcessor 'org.projectlombok:lombok:1.18.42'
 
-	implementation "maven.modrinth:forge-config-api-port:c1wkPZ5n"
+	implementation "maven.modrinth:forge-config-api-port:m3XFVcWH"
 
-	compileOnly "maven.modrinth:modmenu:21.0.0-beta.1"
-	compileOnly "curse.maven:configured-457570:7943179"
+	compileOnly "maven.modrinth:modmenu:22.0.0-rc.3"
+	compileOnly "maven.modrinth:configured:v1.9.8mc26.4.1"
 //	implementation "curse.maven:cardinal-components-api-318449:7909405"
 
-	compileOnly "maven.modrinth:distanthorizons:3.1.0-b-26.2"
+	compileOnly "maven.modrinth:distanthorizons:3.5.0-26.4.1"
 
 
 //	def cca_version = "8.0.0"
