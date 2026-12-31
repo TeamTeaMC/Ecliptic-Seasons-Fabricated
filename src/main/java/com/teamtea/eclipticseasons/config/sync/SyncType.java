@@ -47,7 +47,9 @@ public enum SyncType {
     }
 
     public String extension() {
-        return (name()).toLowerCase(Locale.ROOT);
+        if (this==COMMON)
+            return ModConfig.Type.LOCAL.extension();
+        return name().toLowerCase(Locale.ROOT);
     }
 
     public String configName(String modId) {
@@ -66,6 +68,8 @@ public enum SyncType {
     }
 
     public static SyncType of(ModConfig.Type type) {
+        if (type == ModConfig.Type.LOCAL)
+            return COMMON;
         return valueOf(type.toString());
     }
 }
